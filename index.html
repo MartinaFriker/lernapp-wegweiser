@@ -134,9 +134,27 @@ ul.plain li{margin:4px 0}
 .form .full{grid-column:1/-1}
 
 .verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.verdict .chip{padding:6px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--bg);border:1px solid var(--line)}
+.verdict .chip{font-family:inherit;cursor:pointer;color:var(--ink);padding:6px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--bg);border:1px solid var(--line)}
 .verdict .chip.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
 .verdict .chip.stop.on{background:var(--marker);border-color:var(--marker)}
+
+/* Suggestion chips in the specification form */
+.picks{margin-top:14px}
+.picks>b{display:block;font-size:.92rem}
+.picks>p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.picks .verdict .chip{font-weight:400;font-size:.88rem;text-align:left}
+.picks .verdict .chip::before{content:"+ ";font-weight:700}
+.picks .verdict .chip.on::before{content:"✓ "}
+.picks input{margin-top:8px}
+
+/* Privacy self-checks */
+.tests{display:grid;gap:12px;counter-reset:t}
+.tests>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tests h4{font-family:var(--f-display);font-size:1.02rem;margin:0 0 4px}
+.tests h4 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--panel);font-size:.8rem;margin-right:8px}
+.tests p{margin:4px 0}
+.tests ul{margin:4px 0;padding-left:1.2em}
+.small-note{color:var(--muted);font-size:.88rem;margin-top:10px}
 
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
 footer{color:var(--muted);font-size:.85rem;margin-top:24px;max-width:75ch}
@@ -195,7 +213,7 @@ const STEPS = [
     "Ich habe meinen Erfahrungsstand oben gewählt.",
   ],
   links:[
-    ["https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview","Prompting-Grundlagen","Anleitung von Anthropic (englisch)"],
+    ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview","Prompting-Grundlagen","Anleitung von Anthropic (englisch)"],
     ["https://www.lehrplan21.ch","Lehrplan 21","Modul Medien und Informatik als Bezugsrahmen"],
   ]
 },
@@ -212,6 +230,7 @@ const STEPS = [
     "Ich weiss, welche Tools an meiner Schule erlaubt sind.",
     "Zeitbudget und Ansprechpersonen sind geklärt.",
   ],
+  callout:["Tipp","Diese und weitere Rahmenbedingungen kannst du in Station 2 direkt anklicken. Sie kommen dann automatisch in deinen Auftrag an die KI."],
   links:[
     ["https://www.lehrplan21.ch","Lehrplan 21","Kompetenzen nachschlagen und Lernziel verankern"],
     ["https://www.educa.ch","educa","Fachagentur für digitale Bildung in der Schweiz"],
@@ -219,12 +238,12 @@ const STEPS = [
 },
 {
   id:"wunsch", num:"2", title:"Wunsch / Spezifikation", sub:"inkl. Adressat:innen", board:"Wunsch / Spezifikation (inkl. Adressat:innen) ↺ Rückfragen",
-  lead:"Beschreibe so konkret wie möglich, was die App können soll und für wen. Lass die KI ausdrücklich Rückfragen stellen, bevor sie etwas baut. Das ist die kleine Schlaufe auf dem Whiteboard.",
+  lead:"Beschreibe so konkret wie möglich, was die App können soll und für wen. Wenn dir nicht sofort etwas einfällt: Klicke einfach Vorschläge an. Lass die KI ausdrücklich Rückfragen stellen, bevor sie etwas baut. Das ist die kleine Schlaufe auf dem Whiteboard.",
   form:true,
   check:[
     "Die Zielgruppe ist beschrieben (Alter, Lesefähigkeit, besondere Bedürfnisse).",
     "Das Lernziel steht in einem Satz.",
-    "Ich habe festgehalten, was die App NICHT können soll.",
+    "Ich habe Rahmenbedingungen und Grenzen ausgewählt.",
     "Die KI hat Rückfragen gestellt und ich habe sie beantwortet.",
   ],
   callout:["Rückfragen-Schlaufe","Bitte die KI: «Stelle mir zuerst alle Fragen, die du brauchst, bevor du etwas programmierst.» Beantworte sie und wiederhole, bis keine offenen Punkte mehr da sind."],
@@ -272,21 +291,19 @@ const STEPS = [
 },
 {
   id:"datenschutz", num:"4a", title:"Datenschutz-Check", sub:"Teil des Umsetzungsplans", board:"↳ Datenschutz-Check", subStep:true,
-  lead:"Je weniger Daten, desto besser. Die sicherste Lernapp speichert keine Personendaten und schickt nichts an fremde Server.",
-  cols:[
-    ["Prüffragen",["Werden Namen, Fotos, Stimmen oder Lernstände gespeichert? Wo?","Gehen Daten an Dritte (KI-Dienste, Analyse, Schriften, Werbung)?","Braucht es ein Login? Wenn ja: warum?","Wer hat Zugriff auf die Daten und wie lange bleiben sie?"]],
-    ["Gute Grundsätze",["Datensparsamkeit: nur speichern, was wirklich nötig ist","Lokale Speicherung auf dem Gerät statt Cloud","Keine echten Kinderdaten beim Ausprobieren der KI eingeben","Eltern und Schulleitung transparent informieren"]],
-  ],
-  callout:["Wichtig","Gib keine Namen, Fotos oder Lernberichte von Kindern in einen KI-Chat ein. Arbeite mit erfundenen Beispielen. Die kantonalen Vorgaben zu erlaubten Diensten gelten."],
+  lead:"Du musst keine Fachperson sein. Die sicherste Lernapp speichert keine Personendaten und schickt nichts ins Internet. Mit drei einfachen Prüfungen findest du heraus, ob das für deine App stimmt.",
+  privacy:true,
+  privacyPrompt:"Prüfe den Code der App und erkläre mir in einfachen Worten, ohne Fachbegriffe:\n1. Welche Daten speichert die App? Wo (auf dem Gerät oder im Internet)?\n2. Schickt die App irgendetwas ins Internet oder lädt sie etwas von fremden Seiten (z. B. Schriften, Bilder, Statistik, KI-Dienste)? Wenn ja: was und wohin?\n3. Kann ein Kind Namen, Fotos, Ton oder eigene Texte eingeben?\nAntworte als kurze Tabelle. Wenn etwas davon nicht nötig ist, schlage vor, wie wir es entfernen.",
+  callout:["Wichtig beim Arbeiten mit der KI","Gib keine Namen, Fotos oder Lernberichte von Kindern in einen KI-Chat ein. Arbeite mit erfundenen Beispielen. Dann löst das Entwickeln mit KI allein keine Informationspflicht aus."],
   warn:true,
   check:[
-    "Ich weiss, welche Daten die App speichert (idealerweise keine).",
-    "Es fliessen keine Daten an Dritte, oder dies ist geprüft und erlaubt.",
-    "Ich habe die kantonalen bzw. schulischen Vorgaben angeschaut.",
-    "Die Information an Eltern und Schulleitung ist geplant.",
+    "Ich habe die KI gefragt, welche Daten die App speichert und sendet (Prüfung 1).",
+    "Ich habe die App im Flugmodus durchgespielt (Prüfung 2).",
+    "Ich habe nachgeschaut, ob Kinder etwas über sich eingeben können (Prüfung 3).",
+    "Die Ampel «Informieren?» ist grün, oder ich habe mit Schulleitung bzw. ICT gesprochen.",
   ],
   links:[
-    ["https://www.educa.ch/de/themen/datenschutz","educa: Datenschutz","Datenschutz in der Schule, Übersicht und Hilfsmittel"],
+    ["https://www.educa.ch/de/themen/informations-und-rechtssicherheit/datenschutz-im-kontext-schule","educa: Datenschutz im Kontext Schule","Übersicht und Hilfsmittel für Schulen"],
     ["https://www.edoeb.admin.ch","EDÖB","Eidgenössischer Datenschutzbeauftragter"],
     ["https://www.privatim.ch","privatim","Konferenz der kantonalen Datenschutzbeauftragten"],
   ]
@@ -348,7 +365,7 @@ const STEPS = [
 
 // ---------- Storage helpers (per-viewer convenience only) ----------
 const KEY = "lernapp-wegweiser-v1";
-let state = {checks:{}, form:{}, level:"", ethics:{}};
+let state = {checks:{}, form:{}, level:"", ethics:{}, picks:{}, privacy:{}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = Object.assign(state, s); } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 
@@ -372,19 +389,87 @@ function renderRoute(cur){
   document.getElementById("progBar").style.width = (done/totalChecks*100)+"%";
 }
 
+// Suggestions teachers can tick instead of inventing everything themselves
+const PICKS = {
+  rahmen:{
+    title:"Rahmenbedingungen und Grenzen",
+    hint:"Was soll für die App gelten, was soll sie nicht tun? Die markierten Punkte sind bewährte Grundeinstellungen.",
+    items:[
+      ["login","Kein Login und kein Konto nötig",true],
+      ["nodata","Speichert keine Personendaten (Namen, Fotos, Stimmen)",true],
+      ["nonet","Schickt nichts ins Internet, keine Tracker und keine Werbung",true],
+      ["offline","Funktioniert auch ohne Internet (offline)"],
+      ["norank","Keine Ranglisten und keine Vergleiche zwischen Kindern",true],
+      ["notime","Kein Zeitdruck, kein Countdown"],
+      ["noexit","Keine Links nach draussen: Das Kind kann die App nicht verlassen"],
+      ["nochat","Keine Chat-Funktion und keine KI im Gespräch mit dem Kind"],
+      ["nobuy","Keine Käufe und keine Pop-ups"],
+      ["short","Kurze Einheiten, eine Runde dauert höchstens 5–10 Minuten"],
+      ["edit","Ich kann Inhalte (Wörter, Bilder, Aufgaben) selber anpassen"],
+      ["sound","Funktioniert auch ohne Ton, Ton ist abschaltbar"],
+      ["orient","Läuft auf dem iPad im Hoch- und Querformat"],
+      ["license","Nur Bilder und Töne mit freier Lizenz oder selbst erstellt"],
+    ]
+  },
+  needs:{
+    title:"Besondere Bedürfnisse und Hilfen",
+    hint:"Was brauchen deine Kinder? Wähle alles, was hilfreich sein könnte.",
+    items:[
+      ["bigfont","Grosse Schrift"],
+      ["schoolfont","Schulschrift bzw. gut lesbare Druckschrift (z. B. ohne verwechselbare Buchstaben)"],
+      ["bigbtn","Grosse Tasten, einfache Bedienung"],
+      ["read","Vorlesefunktion: Texte und Aufgaben werden vorgesprochen"],
+      ["repeat","Aufgabe beliebig oft anhören oder wiederholen"],
+      ["visual","Visualisierungen: Bilder oder Symbole zu jedem Wort"],
+      ["nolit","Bedienbar auch ohne Lesen (nur mit Bildern und Ton)"],
+      ["lesstext","Wenig Text auf einmal, eine Aufgabe pro Bildschirm"],
+      ["calm","Ruhige Gestaltung, wenige Reize, keine blinkenden Animationen"],
+      ["contrast","Hoher Kontrast, Farben auch bei Farbenblindheit unterscheidbar"],
+      ["pace","Eigenes Tempo, das Kind bestimmt, wann es weitergeht"],
+      ["levels","Verschiedene Niveaus, Schwierigkeit lässt sich einstellen"],
+      ["hint","Hilfe-Knopf mit Tipp oder Beispiel"],
+      ["feedback","Ermutigende Rückmeldung, auch bei Fehlern"],
+      ["stars","Sterne oder Punkte als Belohnung (ohne Rangliste)"],
+      ["sticker","Sammelbild oder kleine Belohnung am Ende einer Runde"],
+      ["lang","Anleitung auch in einer weiteren Sprache"],
+    ]
+  }
+};
+function pickedLabels(group){
+  const on = state.picks[group] || {};
+  return PICKS[group].items.filter(([k,,def])=> on[k]===undefined ? !!def : on[k]).map(([,l])=>l);
+}
+
 function specText(){
   const f = state.form;
   const v = (k,d)=> (f[k]&&f[k].trim()) ? f[k].trim() : d;
+  const list = (group, extraKey, d) => {
+    const items = pickedLabels(group);
+    if (f[extraKey] && f[extraKey].trim()) items.push(f[extraKey].trim());
+    return items.length ? items.map(x=>"\n- "+x).join("") : " "+d;
+  };
   return `Ich bin Lehrperson und möchte eine kleine Lernapp entwickeln.
 
 Zielgruppe: ${v("who","[z. B. 2. Klasse, 7–8 Jahre, lesen noch langsam]")}
 Fach / Lernziel: ${v("goal","[z. B. Silben klatschen und zählen]")}
 Geräte: ${v("device","[z. B. iPad im Schulzimmer, oft ohne Internet]")}
 Was die App tun soll: ${v("what","[z. B. Bild + Wort zeigen, Kind tippt Anzahl Silben, sofortige Rückmeldung]")}
-Was sie NICHT tun soll: ${v("not","Keine Logins, keine Personendaten speichern, keine Ranglisten, keine Werbung")}
-Besondere Bedürfnisse: ${v("needs","[z. B. Vorlesefunktion, grosse Tasten]")}
+
+Rahmenbedingungen und Grenzen:${list("rahmen","not","[keine ausgewählt]")}
+
+Besondere Bedürfnisse und Hilfen:${list("needs","needs","[keine ausgewählt]")}
 
 Bitte stelle mir zuerst alle Rückfragen, die du brauchst, bevor du etwas planst oder programmierst.`;
+}
+
+// Renders one group of suggestion chips plus a free-text field for anything else
+function pickBlock(group, extraKey, extraPh){
+  const g = PICKS[group], on = state.picks[group] || {};
+  return `<div class="picks"><b>${esc(g.title)}</b><p>${esc(g.hint)}</p><div class="verdict">` +
+    g.items.map(([k,l,def])=>{ const sel = on[k]===undefined ? !!def : on[k];
+      return `<button type="button" class="chip ${sel?"on":""}" data-pick="${group}:${k}" aria-pressed="${sel}">${esc(l)}</button>`; }).join("") +
+    `</div><input id="f-${extraKey}" data-k="${extraKey}" aria-label="${esc(extraPh)}" placeholder="${esc(extraPh)}" value="${esc(state.form[extraKey]||"")}"
+      style="font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%"></div>`;
 }
 
 function render(i){
@@ -414,16 +499,38 @@ function render(i){
       ${fld("who","Für wen? (Adressat:innen)","2. Klasse, 7–8 Jahre")}
       ${fld("goal","Fach / Lernziel","Silben klatschen und zählen")}
       ${fld("device","Geräte & Umgebung","iPad, oft offline")}
-      ${fld("needs","Besondere Bedürfnisse","Vorlesefunktion, grosse Tasten")}
       ${fld("what","Was soll die App tun?","Bild + Wort zeigen, Kind tippt Silbenzahl …",true)}
-      ${fld("not","Was soll sie NICHT tun?","Keine Logins, keine Ranglisten …",true)}
     </div>
+    ${pickBlock("rahmen","not","Weiteres, das gelten soll oder das die App nicht tun soll")}
+    ${pickBlock("needs","needs","Weitere Bedürfnisse, z. B. bestimmte Symbole oder Gebärden")}
     <h3>Dein Auftrag an die KI</h3>
     <div class="prompt"><pre id="specOut">${esc(specText())}</pre><button class="btn small" type="button" data-copy="specOut">Kopieren</button></div>`;
   }
 
+  if (s.privacy){
+    h += `<h3>Drei Prüfungen, die du selbst machen kannst</h3><div class="tests">
+      <div><h4><span class="n">1</span>Die KI fragen</h4>
+        <p>Die KI kennt den Code, den sie geschrieben hat. Kopiere diese Frage in denselben Chat:</p>
+        <div class="prompt"><pre id="p-privacy">${esc(s.privacyPrompt)}</pre><button class="btn small" type="button" data-copy="p-privacy">Kopieren</button></div>
+        <p class="small-note">Gute Antwort: «Speichert nichts ausser vielleicht Einstellungen auf dem Gerät, schickt nichts ins Internet.»</p></div>
+      <div><h4><span class="n">2</span>Flugmodus-Test</h4>
+        <p>Öffne die App einmal mit Internet. Schalte dann das iPad in den Flugmodus, schliesse die App ganz und öffne sie neu. Spiele alles einmal durch.</p>
+        <ul><li><b>Alles funktioniert:</b> Die App braucht beim Spielen kein Internet und kann dabei nichts verschicken.</li>
+        <li><b>Etwas fehlt oder lädt nicht</b> (Bilder, Schrift, Ton): Die App holt etwas aus dem Internet. Frage die KI, was es ist und ob es auch ohne geht.</li></ul></div>
+      <div><h4><span class="n">3</span>Selbst hinschauen</h4>
+        <p>Gibt es in der App irgendwo ein Feld für den Namen, ein Login, die Kamera, das Mikrofon oder ein Textfeld, in das Kinder frei schreiben? Dann verarbeitet die App wahrscheinlich Personendaten. Überlege, ob das wirklich nötig ist.</p></div>
+    </div>`;
+    const q = [["input","Geben Kinder in der App Namen, Fotos, Ton oder Texte über sich ein?"],["store","Werden Resultate gespeichert, die man einem bestimmten Kind zuordnen kann?"],["send","Schickt die App Daten ins Internet (Server, KI-Dienst, Statistik)? Siehe Prüfung 1 und 2."],["login","Braucht es ein Login oder ein Konto?"]];
+    h += `<h3>Ampel: Muss ich Eltern und Schulleitung informieren?</h3>
+      <p class="small-note" style="margin-top:0">Nicht bei jeder KI-Nutzung. Es kommt darauf an, was die fertige App mit Daten der Kinder macht.</p>` +
+      q.map(([k,l])=>`<div style="margin-top:10px"><b>${l}</b><div class="verdict">` +
+      [["nein","Nein"],["unsicher","Weiss nicht"],["ja","Ja"]].map(([v,t])=>`<button type="button" class="chip ${v==="ja"?"stop":""} ${state.privacy[k]===v?"on":""}" data-priv="${k}" data-v="${v}" aria-pressed="${state.privacy[k]===v}">${t}</button>`).join("") + `</div></div>`).join("") +
+      `<div class="callout" id="privVerdict"></div>
+      <p class="small-note">Faustregel zur Orientierung, keine Rechtsberatung. Die Vorgaben deines Kantons und deiner Schule gehen vor.</p>`;
+  }
+
   if (s.ethics){
-    const q = [["need","Braucht es dafür eine App?"],["value","Gibt es einen klaren pädagogischen Mehrwert?"],["harm","Ist sie frei von Beschämung, Druck und Ausschluss?"]];
+    const q =[["need","Braucht es dafür eine App?"],["value","Gibt es einen klaren pädagogischen Mehrwert?"],["harm","Ist sie frei von Beschämung, Druck und Ausschluss?"]];
     h += `<h3>Ampel: Weitermachen?</h3>` + q.map(([k,l])=>`<div style="margin-top:10px"><b>${l}</b><div class="verdict">` +
       [["ja","Ja"],["unsicher","Unsicher"],["nein","Nein"]].map(([v,t])=>`<button type="button" class="chip ${v==="nein"?"stop":""} ${state.ethics[k]===v?"on":""}" data-eth="${k}" data-v="${v}" aria-pressed="${state.ethics[k]===v}">${t}</button>`).join("") + `</div></div>`).join("") +
       `<div class="callout" id="ethVerdict"></div>`;
@@ -471,6 +578,22 @@ function render(i){
   });
   st.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{ state.level=b.dataset.level; save(); render(i); });
   st.querySelectorAll("[data-eth]").forEach(b=>b.onclick=()=>{ state.ethics[b.dataset.eth]=b.dataset.v; save(); render(i); });
+  st.querySelectorAll("[data-priv]").forEach(b=>b.onclick=()=>{ state.privacy[b.dataset.priv]=b.dataset.v; save(); render(i); });
+  st.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
+    const [g,k] = b.dataset.pick.split(":");
+    const on = !b.classList.contains("on");
+    (state.picks[g] = state.picks[g] || {})[k] = on;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    save(); document.getElementById("specOut").textContent = specText();
+  });
+
+  const pv = document.getElementById("privVerdict");
+  if (pv){
+    const vals = Object.values(state.privacy);
+    if (vals.includes("ja")){ pv.className="callout warn"; pv.innerHTML="<b class='k'>Vorher klären</b>Die App verarbeitet Daten von Kindern. Sprich mit der Schulleitung oder der ICT-Fachstelle, bevor Kinder sie nutzen. Meist braucht es dann eine Information an die Eltern, manchmal ihre Einwilligung. Oft geht es einfacher: Frage die KI, ob die App auch ohne diese Daten funktioniert."; }
+    else if (vals.length<4 || vals.includes("unsicher")){ pv.className="callout"; pv.innerHTML="<b class='k'>Noch offen</b>Beantworte alle Fragen. Bei «Weiss nicht» helfen dir die drei Prüfungen oben."; }
+    else { pv.className="callout"; pv.innerHTML="<b class='k'>Grün: Keine besondere Information nötig</b>Die App verarbeitet keine Daten der Kinder. Sie ist damit wie anderes Unterrichtsmaterial. Es ist trotzdem gut, sie im Team oder an einem Elternabend zu zeigen."; }
+  }
 
   const lh = document.getElementById("levelHint");
   if (lh) lh.textContent = {neu:"Nimm dir Zeit für die Begriffe unten und plane mehr Zeit für die Beratung (Station 4) ein.", etwas:"Schau die Begriffe kurz durch und achte besonders auf Datenschutz und Testen.", sicher:"Du kannst direkt zu Station 1. Die Checklisten helfen trotzdem, nichts zu vergessen."}[state.level] || "Wähle, wo du stehst. Das verändert die Hinweise.";
@@ -503,7 +626,7 @@ function fromHash(){
   go(i, true);
 }
 window.addEventListener("hashchange", fromHash);
-document.getElementById("resetBtn").onclick = ()=>{ state.checks={}; state.ethics={}; save(); fromHash(); };
+document.getElementById("resetBtn").onclick = ()=>{ state.checks={}; state.ethics={}; state.privacy={}; save(); fromHash(); };
 fromHash();
 </script>
 </body>
