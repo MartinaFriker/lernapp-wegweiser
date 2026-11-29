@@ -154,6 +154,13 @@ ul.plain li{margin:4px 0}
 .tests h4 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--panel);font-size:.8rem;margin-right:8px}
 .tests p{margin:4px 0}
 .tests ul{margin:4px 0;padding-left:1.2em}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.who>div{border-radius:12px;padding:14px 16px;min-width:0;background:var(--accent-soft)}
+.who>div.warn{background:var(--marker-soft)}
+.who b.k{font-family:var(--f-display);display:block;font-size:1.05rem}
+.who>div.warn b.k{color:var(--marker)}
+.who p{margin:6px 0}
+.who ul{margin:4px 0;padding-left:1.2em}
 .small-note{color:var(--muted);font-size:.88rem;margin-top:10px}
 
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
@@ -294,7 +301,7 @@ const STEPS = [
   lead:"Du musst keine Fachperson sein. Die sicherste Lernapp speichert keine Personendaten und schickt nichts ins Internet. Mit drei einfachen Prüfungen findest du heraus, ob das für deine App stimmt.",
   privacy:true,
   privacyPrompt:"Prüfe den Code der App und erkläre mir in einfachen Worten, ohne Fachbegriffe:\n1. Welche Daten speichert die App? Wo (auf dem Gerät oder im Internet)?\n2. Schickt die App irgendetwas ins Internet oder lädt sie etwas von fremden Seiten (z. B. Schriften, Bilder, Statistik, KI-Dienste)? Wenn ja: was und wohin?\n3. Kann ein Kind Namen, Fotos, Ton oder eigene Texte eingeben?\nAntworte als kurze Tabelle. Wenn etwas davon nicht nötig ist, schlage vor, wie wir es entfernen.",
-  callout:["Wichtig beim Arbeiten mit der KI","Gib keine Namen, Fotos oder Lernberichte von Kindern in einen KI-Chat ein. Arbeite mit erfundenen Beispielen. Dann löst das Entwickeln mit KI allein keine Informationspflicht aus."],
+  callout:["Wichtig beim Arbeiten mit der KI","Gib keine Namen, Fotos oder Lernberichte von Kindern in einen KI-Chat ein. Arbeite mit erfundenen Beispielen. Wer so arbeitet, muss allein wegen der Entwicklung mit KI niemanden informieren."],
   warn:true,
   check:[
     "Ich habe die KI gefragt, welche Daten die App speichert und sendet (Prüfung 1).",
@@ -508,7 +515,17 @@ function render(i){
   }
 
   if (s.privacy){
-    h += `<h3>Drei Prüfungen, die du selbst machen kannst</h3><div class="tests">
+    h += `<h3>Wer nutzt hier KI?</h3>
+    <div class="who">
+      <div class="ok"><b class="k">KI als dein Werkzeug</b>
+        <p>Du entwickelst die App mit KI. Die Kinder arbeiten danach mit einer gewöhnlichen App ohne KI darin.</p>
+        <ul><li>Das ist keine KI-Nutzung durch die Schüler:innen.</li><li>Die App ist Unterrichtsmaterial, das du selbst erstellt hast, wie ein Arbeitsblatt.</li><li>Keine besondere Information nötig, solange die App keine Daten der Kinder verarbeitet (Ampel unten).</li></ul></div>
+      <div class="warn"><b class="k">KI in der App</b>
+        <p>Die fertige App enthält selbst KI, z. B. einen Chat, einen «Frag den Roboter»-Knopf oder eine KI, die Antworten der Kinder bewertet.</p>
+        <ul><li>Dann arbeiten die Kinder wirklich mit KI.</li><li>Ihre Eingaben gehen an einen fremden Dienst im Internet.</li><li>Vorher mit Schulleitung bzw. ICT klären, ob der Dienst erlaubt ist, und die Eltern informieren.</li></ul></div>
+    </div>
+    <p class="small-note">Auch beim Weg «KI als Werkzeug» bleibst du verantwortlich: für den fachlich richtigen Inhalt (darum Station 6 «Testen»), für die Lizenzen von Bildern und Tönen und dafür, dass keine echten Kinderdaten in den KI-Chat gelangen. Es ist nicht Pflicht, aber eine gute Gelegenheit, im Team oder am Elternabend zu erzählen, wie die App entstanden ist.</p>
+    <h3>Drei Prüfungen, die du selbst machen kannst</h3><div class="tests">
       <div><h4><span class="n">1</span>Die KI fragen</h4>
         <p>Die KI kennt den Code, den sie geschrieben hat. Kopiere diese Frage in denselben Chat:</p>
         <div class="prompt"><pre id="p-privacy">${esc(s.privacyPrompt)}</pre><button class="btn small" type="button" data-copy="p-privacy">Kopieren</button></div>
@@ -520,7 +537,7 @@ function render(i){
       <div><h4><span class="n">3</span>Selbst hinschauen</h4>
         <p>Gibt es in der App irgendwo ein Feld für den Namen, ein Login, die Kamera, das Mikrofon oder ein Textfeld, in das Kinder frei schreiben? Dann verarbeitet die App wahrscheinlich Personendaten. Überlege, ob das wirklich nötig ist.</p></div>
     </div>`;
-    const q = [["input","Geben Kinder in der App Namen, Fotos, Ton oder Texte über sich ein?"],["store","Werden Resultate gespeichert, die man einem bestimmten Kind zuordnen kann?"],["send","Schickt die App Daten ins Internet (Server, KI-Dienst, Statistik)? Siehe Prüfung 1 und 2."],["login","Braucht es ein Login oder ein Konto?"]];
+    const q = [["input","Geben Kinder in der App Namen, Fotos, Ton oder Texte über sich ein?"],["store","Werden Resultate gespeichert, die man einem bestimmten Kind zuordnen kann?"],["send","Enthält die App selbst KI oder schickt sie Daten ins Internet (Server, KI-Dienst, Statistik)? Siehe Prüfung 1 und 2."],["login","Braucht es ein Login oder ein Konto?"]];
     h += `<h3>Ampel: Muss ich Eltern und Schulleitung informieren?</h3>
       <p class="small-note" style="margin-top:0">Nicht bei jeder KI-Nutzung. Es kommt darauf an, was die fertige App mit Daten der Kinder macht.</p>` +
       q.map(([k,l])=>`<div style="margin-top:10px"><b>${l}</b><div class="verdict">` +
